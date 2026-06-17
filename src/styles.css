@@ -1,0 +1,50 @@
+/* ===========================================================================
+   STYLES GLOBAUX
+   La plupart de la mise en forme est faite en "inline styles" dans App.jsx
+   (pour coller au design d'origine). Ce fichier gère le global + le responsive.
+   =========================================================================== */
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #f4eee3;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #f97316; color: #101715; }
+input, textarea, button, select { font-family: inherit; }
+
+a { transition: color 0.2s ease, border-color 0.2s ease; }
+button { transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+
+/* Effets de survol (équivalent des style-hover du fichier d'origine) */
+.mz-link:hover { color: #c2410c !important; }
+.mz-link-light:hover { color: #f97316 !important; }
+.mz-btn-dark:hover { background: #f97316 !important; color: #101715 !important; }
+.mz-btn-orange:hover { background: #c2410c !important; color: #f4eee3 !important; }
+.mz-discover:hover { border-bottom-color: #f97316 !important; color: #f97316 !important; }
+
+/* Champs de formulaire : focus orange */
+.mz-field:focus { border-color: #f97316 !important; }
+
+/* ----------------------- RESPONSIVE / MOBILE ----------------------------- */
+@media (max-width: 900px) {
+  .mz-nav { grid-template-columns: 1fr auto !important; gap: 12px !important; }
+  .mz-nav-links { display: none !important; }
+  .mz-intro-grid { grid-template-columns: 1fr !important; }
+  .mz-intro-images { height: 420px !important; }
+  .mz-rooms-grid { grid-template-columns: 1fr !important; }
+  .mz-gallery-grid { grid-template-columns: 1fr 1fr !important; }
+  .mz-gallery-grid > div { margin-top: 0 !important; }
+  .mz-form-row-3 { grid-template-columns: 1fr !important; }
+  .mz-form-row-2 { grid-template-columns: 1fr !important; }
+  .mz-footer-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+@media (max-width: 560px) {
+  .mz-section { padding-left: 22px !important; padding-right: 22px !important; }
+  .mz-gallery-grid { grid-template-columns: 1fr !important; }
+  .mz-footer-grid { grid-template-columns: 1fr !important; }
+  .mz-footer-bottom { flex-direction: column !important; align-items: flex-start !important; }
+}
